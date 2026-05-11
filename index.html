@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fameai - Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+         * 🎨 إعدادات الألوان والمتغيرات 
+         */
+        :root {
+            --turquoise: #7DCDC7;
+            --cream: #F8F5EC;
+            --coral: #FF8B6B;
+            --navy: #1A2B47;
+            --yellow: #FFD93D;
+            --white: #ffffff;
+            --shadow: rgba(26, 43, 71, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(var(--turquoise) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* حاوية العرض الرئيسية */
+        .deck-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 
+         * 📐 تصميم الشريحة (Slide) 
+         */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 2rem 5%;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy transition */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* عناوين الشريحة */
+        h1, h2 {
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--turquoise);
+            text-shadow: 3px 3px 0px var(--navy);
+            transform: rotate(-2deg);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 6vw, 4rem); /* تم تكبير الخط هنا */
+            color: var(--navy);
+            position: relative;
+            display: inline-block;
+            z-index: 2; /* لضمان ظهوره فوق الملصق */
+        }
+
+        /* سطر تحتي يدوي */
+        .hand-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .hand-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='10' viewBox='0 0 100 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 5 Q 20 10, 40 5 T 98 5' stroke='%23FF8B6B' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 100px 10px;
+            animation: drawLine 1s ease-in-out forwards;
+        }
+
+        /* 
+         * 🎨 المكونات البصرية (Visuals) 
+         */
+
+        /* الأشكال العضوية (Blobs) */
+        .blob-bg {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(40px);
+        }
+        .blob-1 { top: -10%; right: -10%; width: 50vw; height: 50vw; background: var(--turquoise); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        .blob-2 { bottom: -10%; left: -10%; width: 40vw; height: 40vw; background: var(--yellow); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+
+        /* البطاقات بحدود سميكة وغير منتظمة */
+        .card {
+            background: var(--white);
+            border: 3px solid var(--navy);
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* هندسة عضوية */
+            padding: 1.5rem;
+            box-shadow: 8px 8px 0px var(--navy);
+            margin: 1rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: rotate(-1deg) scale(1.02);
+        }
+
+        /* ورق ملاحظات */
+        .sticky-note {
+            background: var(--yellow);
+            padding: 1.5rem;
+            width: 250px;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+            transform: rotate(3deg);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+            position: absolute;
+        }
+        .sticky-note::before {
+            /* شريط لاصق */
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 25px;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* ملصق (Sticker) */
+        .sticker {
+            background: var(--coral);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--navy);
+            border-radius: 50%;
+            display: inline-block;
+            font-weight: 900;
+            box-shadow: 3px 3px 0px var(--navy);
+            transform: rotate(10deg);
+            z-index: 5; /* لضمان ظهوره فوق العناصر */
+        }
+
+        /* أرقام ضخمة */
+        .big-number {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            color: var(--yellow);
+            -webkit-text-stroke: 2px var(--navy);
+            text-shadow: 5px 5px 0px var(--navy);
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* أزرار التنقل */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 10px 25px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 0 #0f1a2b;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background: var(--coral);
+        }
+
+        .nav-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #0f1a2b;
+        }
+
+        /* المؤشرات */
+        .progress-dots {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+        .dot {
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--navy);
+            background: var(--cream);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: var(--coral);
+            transform: scale(1.3);
+        }
+
+        /* 
+         * ✨ الحركات (Animations) 
+         */
+        @keyframes drawLine {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        .pop-anim { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+
+        /* الجدول المرسوم يدوياً */
+        .sketch-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+        .sketch-table th, .sketch-table td {
+            padding: 15px;
+            text-align: center;
+            border: 2px solid var(--navy);
+        }
+        .sketch-table th {
+            background: var(--turquoise);
+            font-size: 1.2rem;
+        }
+
+        /* Polaroid Style للفريق */
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
+            transform: rotate(-3deg);
+            width: 320px; /* زيادة الحجم ليكون بارزاً */
+            text-align: center;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .polaroid img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: filter 0.3s;
+            border: 1px solid #eee;
+        }
+        
+        /* تنسيق خاص لصورة المدير لإخفاء الخلفية السوداء */
+        .ceo-shape {
+            /* هذا الشكل العضوي يقطع الزوايا السوداء */
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; 
+            border: 4px solid var(--white); /* حدود بيضاء لتفصيل الصورة عن الخلفية السوداء */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .polaroid:hover img {
+            transform: scale(1.02);
+        }
+        .polaroid h3 {
+            margin-top: 15px;
+            color: var(--navy);
+            font-size: 1.8rem;
+        }
+        .polaroid p {
+            color: var(--coral);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* الكونفيتي */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--coral);
+            animation: fall linear forwards;
+            z-index: 999;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        /* تنسيقات خاصة للشبكات */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .flex-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .grid-container { grid-template-columns: 1fr; }
+            .big-number { font-size: 4rem; }
+            .sticky-note { width: 100%; position: relative; transform: none; margin-top: 10px; }
+            .sticky-note::before { display: none; }
+            .progress-dots { display: none; } /* إخفاء النقاط في الموبايل */
+            .polaroid { width: 90%; } /* تعديل عرض البولارويد للموبايل */
+            .polaroid img { height: auto; } /* السماح للصورة بالتأقلم */
+            .sticker { display: block; margin: 0 auto 10px auto; transform: rotate(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- خلفيات عائمة -->
+    <div class="blob-bg blob-1 float-anim"></div>
+    <div class="blob-bg blob-2 float-anim" style="animation-delay: 2s;"></div>
+
+    <div class="deck-container">
+
+        <!-- 01 — المشكلة -->
+        <article class="slide active" id="slide-1">
+            <div class="card" style="max-width: 850px; transform: rotate(1deg); padding: 3rem 2rem;">
+                <span class="sticker" style="position: absolute; top: -35px; left: -35px; font-size: 1.5rem; padding: 0.5rem 1.2rem;">01</span>
+                
+                <h2 style="margin-bottom: 0.5rem;">المشكلة: جيل ضخم <span class="hand-underline">بلا مسار</span></h2>
+                <p style="font-size: 1.5rem; color: var(--coral); font-weight: 700; margin-top: 1rem;">(مش واضح وين رايح!)</p>
+                
+                <div style="margin-top: 2rem; text-align: center;">
+                    <div class="big-number" id="stat-number">0%</div>
+                    <p style="font-size: 1.3rem;">من السكان تحت سن 35 (سعوديون) - GASTAT</p>
+                </div>
+
+                <div class="sticky-note" style="top: 20px; left: -150px; transform: rotate(3deg);">
+                    🤔 المراهق ما يعرف وين يروح ولا ليش!
+                </div>
+
+                <div class="grid-container" style="margin-top: 2rem;">
+                    <div class="card" style="padding: 1rem; background: var(--coral); color: white; border: none; box-shadow: 4px 4px 0 var(--navy);">
+                        ❌ لا خطة ولا أهداف
+                    </div>
+                    <div class="card" style="padding: 1rem; background: var(--turquoise); color: var(--navy); border: none; box-shadow: 4px 4px 0 var(--navy);">
+                        📱 ساعات طويلة بلا فائدة
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 02 — الفجوة في السوق -->
+        <article class="slide" id="slide-2">
+            <div style="text-align: center;">
+                <span class="sticker">02</span>
+                <h2>فجوة واضحة بين <span style="color:var(--coral)">العرض</span> و <span style="color:var(--turquoise)">الطلب</span></h2>
+            </div>
+
+            <div class="grid-container" style="margin-top: 3rem;">
+                <!-- القسم العالمي -->
+                <div class="card pop-anim" style="animation-delay: 0.1s;">
+                    <h3 style="color: var(--navy);">🌍 سوق EdTech عالمي</h3>
+                    <div class="big-number" style="color: var(--turquoise); font-size: 3rem;">$400B+</div>
+                    <p>بحلول 2028</p>
+                </div>
+
+                <!-- القسم الخليجي -->
+                <div class="card pop-anim" style="animation-delay: 0.2s;">
+                    <h3 style="color: var(--navy);">🌊 النمو الخليجي</h3>
+                    <div class="big-number" style="color: var(--coral); font-size: 3rem;">$4.47B</div>
+                    <p>متوقع 2030</p>
+                </div>
+
+                <!-- المشكلة الحقيقية -->
+                <div class="card pop-anim" style="background: var(--navy); color: white; transform: rotate(-2deg); animation-delay: 0.3s;">
+                    <h3>❌ الفجوة الحقيقية</h3>
+                    <p style="margin: 1rem 0;">منصات تعليمية مملة ❌</p>
+                    <p>سوشيال ميديا بلا هدف ❌</p>
+                    <div style="margin-top: 1rem; color: var(--yellow); font-weight: 900;">نقص في المحتوى العربي الشبابي</div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 03 — الحل المقترح -->
+        <article class="slide" id="slide-3">
+            <h1 style="font-size: 4rem; margin-bottom: 3rem;">Fameai <span style="font-size: 2rem; vertical-align: middle;">✨</span></h1>
+            <h2>منصة <span class="hand-underline">صناعة الأثر</span></h2>
+            
+            <div style="position: relative; width: 100%; max-width: 900px; margin: 3rem auto;">
+                <!-- خط المسار المتعرج -->
+                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;" viewBox="0 0 800 200" preserveAspectRatio="none">
+                    <path d="M50 100 Q 200 0, 400 100 T 750 100" stroke="var(--navy)" stroke-width="4" fill="none" class="draw-path"/>
+                </svg>
+
+                <div class="grid-container" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                    <div class="card pop-anim" style="text-align: center; animation-delay: 0.2s;">
+                        <div style="font-size: 2rem;">🎯</div>
+                        <strong>وضوح المسار</strong>
+                        <p style="font-size: 0.8rem;">بيعرف وين يروح</p>
+                    </div>
+                    <div class="card pop-anim" style="text-align: center; animation-delay: 0.4s;">
+                        <div style="font-size: 2rem;">📋</div>
+                        <strong>خطة عملية</strong>
+                        <p style="font-size: 0.8rem;">أهداف ومهام</p>
+                    </div>
+                    <div class="card pop-anim" style="text-align: center; animation-delay: 0.6s;">
+                        <div style="font-size: 2rem;">📈</div>
+                        <strong>تتبع التقدم</strong>
+                        <p style="font-size: 0.8rem;">بناء الثقة</p>
+                    </div>
+                    <div class="card pop-anim" style="text-align: center; animation-delay: 0.8s;">
+                        <div style="font-size: 2rem;">👥</div>
+                        <strong>مجتمع</strong>
+                        <p style="font-size: 0.8rem;">أصدقاء وخبراء</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sticky-note" style="position: relative; margin-top: 2rem; transform: rotate(-2deg); width: fit-content;">
+                💡 تعلم + ترفيه + مجتمع = Fameai
+            </div>
+        </article>
+
+        <!-- 04 — مصادر الدخل -->
+        <article class="slide" id="slide-4">
+            <span class="sticker" style="margin-bottom: 1rem;">04</span>
+            <h2>كيف نكسب الفلوس؟ 💰</h2>
+            
+            <div class="grid-container" style="margin-top: 3rem;">
+                <div class="card" style="transform: rotate(2deg);">
+                    <h3 style="color: var(--coral);">1. رسوم النشر</h3>
+                    <p>المدربون يدفعون للوصول للمراهقين ونشر دوراتهم.</p>
+                </div>
+                <div class="card" style="transform: rotate(-1deg);">
+                    <h3 style="color: var(--turquoise);">2. صناعة المحتوى</h3>
+                    <p>خدمات للشركات والأفراد: تكلفة أقل، سرعة عالية، أثر كبير.</p>
+                </div>
+                <div class="card" style="transform: rotate(1deg);">
+                    <h3 style="color: var(--yellow);">3. رعايات وشراكات</h3>
+                    <p>جهات حكومية، وزارة التعليم، وشركات القطاع الخاص.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <span class="sticker" style="background: var(--turquoise); color: var(--navy); transform: rotate(-10deg);">B2C</span>
+                <span class="sticker" style="background: var(--yellow); color: var(--navy); transform: rotate(5deg);">B2B</span>
+                <span class="sticker" style="background: var(--coral); color: white; transform: rotate(-5deg);">B2G</span>
+            </div>
+        </article>
+
+        <!-- 05 — العائد من الاستثمار -->
+        <article class="slide" id="slide-5">
+            <h2>📊 التوقعات المالية (ROI)</h2>
+            <div class="card" style="width: 100%; max-width: 800px; margin-top: 2rem;">
+                <table class="sketch-table">
+                    <thead>
+                        <tr>
+                            <th>السنة</th>
+                            <th>المراهقون</th>
+                            <th>المدربون</th>
+                            <th>الإيرادات</th>
+                            <th>الهامش</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026</td>
+                            <td>5,000</td>
+                            <td>50</td>
+                            <td style="color: var(--coral);">$150,000</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td>2027</td>
+                            <td>15,000</td>
+                            <td>150</td>
+                            <td style="color: var(--coral);">$500,000</td>
+                            <td>35%</td>
+                        </tr>
+                        <tr>
+                            <td>2028</td>
+                            <td>45,000</td>
+                            <td>400</td>
+                            <td style="color: var(--coral);">$1.5M</td>
+                            <td>45%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 2rem; justify-content: center;">
+                <div class="card pop-anim" style="background: var(--navy); color: var(--yellow); border: none;">
+                    📍 نقطة التعادل: Q4 2026
+                </div>
+                <div class="card pop-anim" style="animation-delay: 0.2s;">
+                    🚀 خروج مستقبلي: Acquisition / IPO
+                </div>
+            </div>
+        </article>
+
+        <!-- 06 — الفريق (تم التعديل: صورة واحدة في المنتصف) -->
+        <article class="slide" id="slide-6">
+            <h2 style="font-size: 3.5rem; margin-bottom: 2rem;">الرئيس التنفيذي 👤</h2>
+            
+            <!-- حاوية توسيط عمودي وأفقي -->
+            <div style="display: flex; justify-content: center; align-items: center; width: 100%; flex-grow: 1; position: relative;">
+                
+                <!-- تميم الحارثي -->
+                <div class="polaroid pop-anim" style="transform: scale(1.15); z-index: 2; border: 4px solid var(--navy);">
+                    <img src="https://z-cdn-media.chatglm.cn/files/b54eee4d-c68c-4a12-8ced-7c3cf26fcbf5.jpeg?auth_key=1878498667-e3620fbe4743492c85d89e9aac6ee269-0-621a7573a9f66bceca7dc30bb2552f2a" class="ceo-shape" alt="تميم الحارثي">
+                    <h3>تميم الحارثي</h3>
+                    <p style="color: var(--navy); font-size: 1.3rem;">الرئيس التنفيذي</p>
+                </div>
+
+            </div>
+            
+            <div class="sticky-note" style="position: absolute; bottom: 50px; right: 50px; transform: rotate(-5deg);">
+                💡 رؤية تقود المستقبل
+            </div>
+        </article>
+
+        <!-- 07 — المطلوب -->
+        <article class="slide" id="slide-7">
+            <h1>نحتاج شريك! 🤝</h1>
+            <div class="card" style="text-align: center; margin: 2rem 0; padding: 3rem; background: var(--white); border: 4px dashed var(--coral);">
+                <p style="font-size: 1.5rem;">نطلب استثمار:</p>
+                <div class="big-number" style="font-size: 5rem; color: var(--navy);">$500K</div>
+                <p style="font-size: 1.5rem;">مقابل <span style="color: var(--coral); font-weight: bold;">15%</span> من الشركة</p>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem;">
+                <div class="card" style="flex: 1; min-width: 200px; text-align: center;">
+                    <strong style="font-size: 1.5rem; color: var(--turquoise);">40%</strong>
+                    <p>تطوير التقنية</p>
+                </div>
+                <div class="card" style="flex: 1; min-width: 200px; text-align: center;">
+                    <strong style="font-size: 1.5rem; color: var(--coral);">30%</strong>
+                    <p>التسويق</p>
+                </div>
+                <div class="card" style="flex: 1; min-width: 200px; text-align: center;">
+                    <strong style="font-size: 1.5rem; color: var(--yellow);">30%</strong>
+                    <p>الفريق والعمليات</p>
+                </div>
+            </div>
+
+            <button class="nav-btn" style="margin-top: 2rem; background: var(--coral); font-size: 1.5rem; padding: 1rem 3rem;" onclick="triggerConfetti()">
+                لننطلق! 🚀
+            </button>
+        </article>
+
+    </div>
+
+    <!-- أدوات التحكم -->
+    <div class="progress-dots" id="dots-container"></div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="changeSlide(-1)">السابق ⬅️</button>
+        <button class="nav-btn" onclick="changeSlide(1)">التالي ➡️</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dots-container');
+
+        // إنشاء نقاط التنقل
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        function changeSlide(direction) {
+            const nextIndex = currentSlide + direction;
+            if (nextIndex >= 0 && nextIndex < totalSlides) {
+                goToSlide(nextIndex);
+            }
+        }
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+
+            currentSlide = index;
+
+            slides[currentSlide].classList.add('active');
+            document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+
+            if (currentSlide === 0) {
+                animateValue("stat-number", 0, 69.4, 2000);
+            }
+
+            if (currentSlide === 2) {
+                const path = document.querySelector('.draw-path');
+                if(path) {
+                    path.style.strokeDasharray = path.getTotalLength();
+                    path.style.strokeDashoffset = path.getTotalLength();
+                    setTimeout(() => {
+                        path.style.transition = 'stroke-dashoffset 2s ease-in-out';
+                        path.style.strokeDashoffset = '0';
+                    }, 100);
+                }
+            }
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 4);
+                obj.innerHTML = (start + easeProgress * (end - start)).toFixed(1) + "%";
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function triggerConfetti() {
+            const colors = ['#7DCDC7', '#F8F5EC', '#FF8B6B', '#1A2B47', '#FFD93D'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                } else {
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = '5px';
+                }
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        window.onload = () => {
+            animateValue("stat-number", 0, 69.4, 2000);
+        };
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
